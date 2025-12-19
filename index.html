@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="LaMer: Meta-RL Induces Exploration in Language Agents">
+  <meta name="keywords" content="Meta-RL, LLM Agents, Exploration, LaMer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaMer: Meta-RL Induces Exploration in Language Agents</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
+  
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+
+  <style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+    .publication-title {
+      font-family: 'Google Sans', sans-serif;
+    }
+    .publication-authors {
+      font-family: 'Google Sans', sans-serif;
+    }
+    .footer {
+      background-color: #f5f5f5;
+      padding: 3rem 1.5rem 3rem;
+    }
+    .button.is-dark {
+      background-color: #363636;
+      border-color: transparent;
+      color: #fff;
+    }
+    .button.is-rounded {
+      border-radius: 290486px;
+      padding-left: 1em;
+      padding-right: 1em;
+    }
+    .link-block a {
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+    .teaser .hero-body {
+      padding-top: 0;
+      padding-bottom: 3rem;
+    }
+    .teaser {
+      font-family: 'Google Sans', sans-serif;
+    }
+    .publication-banner {
+      max-height: parent;
+    }
+    .publication-banner video {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: none;
+      object-fit: fit;
+    }
+    .publication-header .hero-body {
+      padding-bottom: 0;
+    }
+    
+    img {
+      margin-bottom: 20px;
+    }
+    
+    .interpolation-panel {
+      background: #f5f5f5;
+      border-radius: 10px;
+    }
+    
+    /* .abstract-box {
+      background-color: #f5f5f5; 
+      padding: 20px; 
+      border-radius: 10px;
+      margin-bottom: 30px;
+    } */
+  </style>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          
+          <h1 class="title is-1 publication-title">Meta-RL Induces Exploration in<br>Language Agents</h1>
+          <div class="columns is-centered">
+            <!-- <div class="column is-narrow has-text-centered">
+              <img class="logo" src="images/logo-epfl.png" alt="EPFL Logo">
+            </div>
+            <div class="column is-narrow has-text-centered">
+              <img class="logo" src="images/logo-ethz.png" alt="ETH Zurich Logo">
+            </div> -->
+            <div class="column is-narrow has-text-centered">
+              <img src="images/logo-epfl.png" alt="EPFL Logo" style="max-height: 35px; width: auto;">
+            </div>
+            <div class="column is-narrow has-text-centered">
+              <img src="images/logo-ethz.png" alt="ETH Zurich Logo Logo" style="max-height: 35px; width: auto;">
+            </div>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://yljblues.github.io/">Yulun Jiang</a><sup>1, 2, *</sup>,</span>
+            <span class="author-block">
+              <a href="https://liangzejiang.github.io/">Liangze Jiang</a><sup>1, 3, *</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.damienteney.info/">Damien Teney<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://michaelmoor.me/">Michael Moor</a><sup>2,†</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://brbiclab.epfl.ch/team/">Maria Brbić</a><sup>1,†</sup>
+            </span>
+          </div>
+          
+           <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Department of Computer and Communication Sciences, EPFL, Lausanne, Switzerland <br></span>
+            <span class="author-block"><sup>2</sup>Department of Biosystems Science and Engineering, ETH Zurich, Basel, Switzerland <br></span>
+            <span class="author-block"><sup>3</sup>Idiap Research Institute, Martigny, Switzerland </span>
+          </div>
+          
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>*</sup>Equal Contribution, <sup>†</sup>Co-Corresponding Authors</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2506.16895" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://github.com/mlbio-epfl/LaMer" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="has-text-centered">
+        <img src="https://brbiclab.epfl.ch/wp-content/uploads/2025/12/web1.png" alt="LaMer Teaser" style="max-width: 100%;">
+      </div>
+      <h2 class="subtitle has-text-centered">
+        <strong>LaMer</strong> is a Meta-RL framework that enables LLM agents to actively explore and learn from environment feedback at test time.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified abstract-box">
+          <p>
+            Reinforcement learning (RL) has enabled the training of large language model (LLM) agents to interact with the environment and to solve multi-turn long-horizon tasks. However, the RL-trained agents often struggle in tasks that require active exploration and fail to efficiently adapt from trial-and-error experiences. 
+            In this paper, we present <strong>LaMer</strong>, a general Meta-RL framework that enables LLM agents to actively explore and learn from the environment feedback at test time. LaMer consists of two key components: (i) a cross-episode training framework to encourage exploration and long-term rewards optimization; and (ii) in-context policy adaptation via reflection, allowing the agent to adapt their policy from task feedback signal without gradient update.
+            Experiments across diverse environments show that LaMer significantly improves performance over RL baselines, with 11%, 14%, and 19% performance gains on Sokoban, MineSweeper and Webshop, respectively. Moreover, LaMer also demonstrates better generalization to more challenging or previously unseen tasks compared to the RL-trained agents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <div class="content has-text-justified">
+          <p>
+          Out goal is to to build agents that can actively explore their environment, gather feedback, and leverage this experience for more effective exploitation. To this end, we propose <strong>LaMer</strong>, a Meta-RL framework that enables LLM agents to explore and adapt at test time. 
+          LaMer contains two key design principles. First, it introduces a <strong>cross-episode training scheme</strong> that treats each trial as a sequence of episodes, enabling the agent to explore in early episodes and exploit this information in later ones. The agent is trained to maximize the cross-episode cumulative rewards. Second, LaMer uses <strong>self-reflection</strong> as an in-context adaptation mechanism, allowing the agent to summarize past experiences and adjust its strategy accordingly without updating the model parameters.
+          </p>
+        </div>
+        <div class="has-text-centered">
+            <img src="https://brbiclab.epfl.ch/wp-content/uploads/2025/12/web2.png" alt="LaMer Framework" style="width: 85%;">
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experimental Results</h2>
+
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h4 class="title is-4">Overall Performance</h4>
+        <div class="content has-text-justified">
+          <p>
+            Across all three environments, LaMer trained with Meta-RL consistently outperforms both prompting-based baselines and RL-training methods on the final pass@3 success rate.
+            LaMer trained agents demonstrate remarkable performance gains across attempts. From pass@1 to pass@3, LaMer yields improvements of 13.5% (Sokoban), 30.3% (MineSweeper), and 20.3% (Webshop), significantly larger than RL and prompting-based baselines.
+            Overall, the results indicate that <strong>LaMer obtains better performance and stronger test-time scaling</strong> compared to prior methods.
+          </p>
+        </div>
+        <div class="has-text-centered">
+             <img src="https://brbiclab.epfl.ch/wp-content/uploads/2025/12/web3.png" alt="Overall Results" style="width: 80%;">
+        </div>
+      </div>
+    </div>
+    <br/>
+
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h4 class="title is-4">Meta-RL Induces Exploration</h4>
+        <div class="content has-text-justified">
+          <p>
+             We quantify exploration by estimating the entropy of the empirical distribution over unique sampled trajectories. We observe that the base model exhibits the highest entropy and standard RL converges to deterministic behaviors. In contrast, LaMer preserves significantly higher diversity than RL baselines, allowing more exploration at test time.
+          </p>
+        </div>
+        <div class="has-text-centered">
+             <img src="https://brbiclab.epfl.ch/wp-content/uploads/2025/12/web4.png" alt="Exploration Entropy" style="width: 100%;">
+        </div>
+      </div>
+    </div>
+    <br/>
+
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h4 class="title is-4">Generalization to Harder Tasks</h4>
+        <div class="content has-text-justified">
+          <p>
+             We evaluate the trained agents with increased difficulty on the tasks of Sokoban and MineSweeper. The consistent gap indicates that LaMer trained with Meta-RL not only performs better on the training distribution, but also generalizes better to the harder tasks.
+          </p>
+        </div>
+        <div class="has-text-centered">
+             <img src="https://brbiclab.epfl.ch/wp-content/uploads/2025/12/web5.png" alt="Harder Tasks" style="width: 80%;">
+        </div>
+      </div>
+    </div>
+    <br/>
+
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h4 class="title is-4">Generalization to Unseen Tasks (ALFWorld)</h4>
+        <div class="content has-text-justified">
+          <p>
+             We further evaluate the out-of-distribution (OOD) generalization performance using the ALFWorld environment. While standard RL performs well on ID tasks (>20% improvement over prompting), it struggles on OOD tasks. In contrast, LaMer consistently outperforms RL on ID and OOD tasks.
+          </p>
+        </div>
+        <div class="has-text-centered">
+             <img src="https://brbiclab.epfl.ch/wp-content/uploads/2025/12/web6.png" alt="Unseen Tasks" style="width: 80%;">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{jiang2025metarl,
+  title={Meta-RL Induces Exploration in Language Agents},
+  author={Yulun Jiang and Liangze Jiang and Damien Teney and Michael Moor and Maria Brbic},
+  journal={arXiv preprint arXiv:2512.16848},
+  year={2025}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/mlbio-epfl/LaMer">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This page utilizes the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
